@@ -13,6 +13,13 @@
   # undone by OS updates.
   security.pam.services.sudo_local.touchIdAuth = true;
 
+  # Touch ID alone does NOT work inside a terminal multiplexer: pam_tid runs
+  # detached from the GUI session and cannot reach the sensor, so sudo silently
+  # falls back to a typed password. pam_reattach fixes that, and it matters here
+  # because the default workflow runs inside herdr. It must be listed before
+  # pam_tid, which this option handles.
+  security.pam.services.sudo_local.reattach = true;
+
   # macOS System Defaults
   system.defaults = {
     NSGlobalDomain = {
