@@ -53,5 +53,5 @@ result
 *.bak
 *.hm-bak
 
-# Contains a homelab service map and internal identifiers; this repo is public.
+# Kept local: contains machine-specific infrastructure detail. This repo is public.
 zshrc

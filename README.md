@@ -8,16 +8,16 @@ A complete, production-grade blueprint for setting up and managing a modern macO
 
 ```mermaid
 flowchart TD
-    subgraph Central Repository [~/.dotfiles]
-        Flake[flake.nix] --> Darwin[darwin/default.nix\n- System Preferences\n- Dock Autohide\n- Homebrew Casks]
-        Flake --> Home[home-manager\n(home/default.nix)\n- CLI Utilities\n- Shell Configs\n- Symlink Engine]
+    subgraph repo["Central Repository (~/.dotfiles)"]
+        Flake["flake.nix"] --> Darwin["configuration.nix<br/>System preferences<br/>Dock autohide<br/>Homebrew casks"]
+        Flake --> Home["home.nix (home-manager)<br/>CLI utilities<br/>App configs<br/>Symlink engine"]
     end
 
-    subgraph Managed System State
-        Darwin --> macOSDefaults[macOS Workstation State]
-        Darwin --> GUIApps[Casks: Ghostty, Zed, Cursor, VSCode, Obsidian]
-        Home --> NixStore[/nix/store Binaries:\nripgrep, fd, eza, zoxide, starship, yazi, neovim]
-        Home --> AgentConfigs[Symlinked Dotfiles:\n~/.claude, ~/.gemini, ~/.codex, ~/.hermes, ~/.ghostty]
+    subgraph state["Managed System State"]
+        Darwin --> macOSDefaults["macOS workstation state"]
+        Darwin --> GUIApps["Casks: Ghostty, Zed, Cursor, VSCode, Obsidian"]
+        Home --> NixStore["nix store binaries<br/>ripgrep, fd, eza, zoxide, starship, yazi, neovim, uv, pass"]
+        Home --> AgentConfigs["Out-of-store symlinks<br/>~/.claude, ~/.codex, ~/.config/ghostty, ~/.config/herdr"]
     end
 ```
 
@@ -40,7 +40,7 @@ This setup replaces manual ad-hoc configuration with a reproducible system codeb
 - **OS**: macOS (Apple Silicon `aarch64-darwin`)
 - **Package Management**: Nixpkgs + Home-Manager
 - **System Settings**: `nix-darwin`
-- **Terminal**: Ghostty + Catppuccin Mocha + Herdr
+- **Terminal**: Ghostty + Rose Pine Moon + Herdr
 
 ---
 
@@ -50,10 +50,11 @@ Configured Ghostty in `~/.config/ghostty/config` for clean glassmorphism and fra
 
 ```ini
 font-family = FiraCode Nerd Font
-theme = light:catppuccin-latte,dark:catppuccin-mocha
+theme = Rose Pine Moon
 window-theme = auto
-window-decoration = false
+window-decoration = auto
 macos-titlebar-style = hidden
+macos-non-native-fullscreen = true
 background-opacity = 0.90
 background-blur-radius = 20
 window-padding-x = 14
@@ -86,31 +87,44 @@ Organize configurations inside `~/.dotfiles`:
 
 ```text
 ~/.dotfiles/
-├── zshrc -> ~/.zshrc
-├── bashrc -> ~/.bashrc
-├── gitconfig -> ~/.gitconfig
-├── tmux.conf -> ~/.tmux.conf
-├── ssh/config -> ~/.ssh/config
-├── config/
-│   ├── ghostty/
-│   ├── herdr/
-│   ├── opencode/
-│   └── starship.toml
-└── agents/
-    ├── claude/
-    ├── gemini/
-    ├── codex/
-    ├── hermes/
-    └── pi/
+├── flake.nix            # entry point; pins inputs, defines `user` once
+├── configuration.nix    # system level: macOS defaults, Homebrew casks
+├── home.nix             # user level: packages and symlinks
+├── bootstrap.sh         # fresh-machine setup (installs Nix, first switch)
+├── rebuild.sh           # apply changes after that
+├── pkgs/                # derivations for tools not in nixpkgs
+│   ├── axi-tools.nix
+│   ├── gnhf.nix
+│   ├── lavish-axi.nix
+│   └── no-mistakes.nix
+└── home/                # mirrors your home dir: repo path == path on disk
+    ├── AGENTS.md        # single source of truth for all agent harnesses
+    ├── .claude/
+    │   ├── hooks/nix-guard.sh
+    │   └── skills/
+    └── .config/
+        ├── agents/      # OPINIONS.md, VOICE.md
+        ├── ghostty/
+        └── herdr/
 ```
 
-### Transparent Symlinking:
-Each path in your home directory (`~`) points back to `~/.dotfiles` via symbolic link:
-```bash
-ln -s ~/.dotfiles/config/ghostty ~/.config/ghostty
-ln -s ~/.dotfiles/agents/claude ~/.claude
-ln -s ~/.dotfiles/agents/gemini ~/.gemini
+### Edit-in-place symlinking
+
+Rather than copying config into the read-only Nix store, `home.nix` links it with
+`mkOutOfStoreSymlink`, so each path under `~` points straight at the real file in
+this repo:
+
+```nix
+link = path: config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/${path}";
+
+home.file.".config/ghostty/config".source = link ".config/ghostty/config";
+home.file.".claude/CLAUDE.md".source      = link "AGENTS.md";
+home.file.".codex/AGENTS.md".source       = link "AGENTS.md";
 ```
+
+Editing those files takes effect immediately, with no rebuild and no sudo. One
+`AGENTS.md` feeds every harness, so there is only ever one file to maintain.
+A rebuild is only needed for package lists, macOS defaults, or newly linked files.
 
 ---
 
@@ -141,7 +155,7 @@ curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix 
   in {
     darwinConfigurations.${hostname} = nix-darwin.lib.darwinSystem {
       modules = [
-        ./darwin/default.nix
+        ./configuration.nix
         home-manager.darwinModules.home-manager
         {
           users.users.${username} = {
@@ -150,7 +164,7 @@ curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix 
           };
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
-          home-manager.users.${username} = import ./home/default.nix;
+          home-manager.users.${username} = import ./home.nix;
         }
       ];
     };
@@ -165,9 +179,12 @@ curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix 
 Whenever you update package declarations or dotfile configurations inside `~/.dotfiles`:
 
 ```bash
-# Rebuild & switch to updated configuration
-sudo nix run nix-darwin -- switch --flake ~/.dotfiles
+# Build first (no sudo, catches errors), then activate
+~/.dotfiles/rebuild.sh
 ```
+
+Only package lists, macOS defaults, and newly declared files need this. Anything
+under `home/` is already live.
 
 ---
 *Created automatically by Antigravity AI assistant.*
