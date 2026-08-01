@@ -33,6 +33,11 @@ See "Maintaining this file" at the bottom before adding anything.
 - Cost-aware by default and expects the model tiering to reflect it: the expensive model plans and supervises, a cheaper one executes, and bulk mechanical work such as PDF parsing goes to a local LLM so it costs nothing. "Opus will burn like crazy."
 - Wants processes defined once and enforced by machinery, not restated. Standing rules he set this way: always a treehouse worktree, always the no-mistakes pipeline, one PR per feature filed as soon as it is done, and every feature fully drivable from the CLI because he intends to drive it from scheduled agents.
 - Dictates by voice, so transcription errors are common. Clarify rather than assume, and state the interpretation taken.
+- Cautious about supply chain once the tradeoff is named, and will scale an ask down on the evidence. Asked for "all of these" from the AXI directory, then chose four official plus two after being shown that twenty-six community packages from ten authors would run with agent privileges beside his `pass` secrets, a private repo of real financial positions, and live brokerage credentials. Name the security cost explicitly; he weighs it rather than waving it through.
+- Wants verification by doing, never by reading. A feature is not done because its tests pass; it is done when the user action it claims to enable has actually been performed end to end. Three features reached him passing every automated check while being unusable.
+- Prefers one entry point with subcommands over two tools that can drift. He ruled that the watchlist commands and the scheduled intel refresh must be one CLI sharing one core, not separate surfaces.
+- Local-first and zero-marginal-cost by preference: a local LLM for bulk PDF parsing, a locally hosted search index, and a local CI runner rather than waiting on a cloud permission. Reach for the local option before the paid or hosted one.
+- Blank output is a bug, not an empty state. When a watchlist entry rendered with nothing in it he treated it as broken, and he was right: a blank surface is indistinguishable from a failure. Prefill, or say plainly why there is nothing.
 
 ## Maintaining this file
 

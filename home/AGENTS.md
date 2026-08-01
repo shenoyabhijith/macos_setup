@@ -35,7 +35,24 @@ Abhijith constantly dictates using voice tool handy and there may be dictation m
 - `ls` is aliased to `eza`, which prints nothing when piped. Use `command ls` or `find` instead.
 - Navigate by name with zoxide: `cd <name>` (needs the zsh -ic wrapper). Use `zoxide query <name>` to resolve without moving.
 - Prefer `rg` for search.
-- For token-efficient output, use an AXI tool when one exists for the domain (`gh-axi` for GitHub, `chrome-devtools-axi` for browser work, `lavish-axi` for HTML artifacts). Otherwise use the plain command. `rtk` is no longer used.
+- Reach for an AXI tool before the plain command. See "AXI tools" below. `rtk` is no longer used.
+
+## AXI tools
+
+AXI CLIs are agent-ergonomic interfaces: the same capability as the plain tool, a fraction of the output tokens, and a self-describing `--help`.
+Use the AXI tool first in its domain, and fall back to the plain command only when it has no verb for what you need.
+All of them are declared in `~/.dotfiles/home.nix`; load the `nix-system` skill to add or change one.
+
+- `gh-axi` - GitHub: issues, PRs, runs, workflows, releases, repos, labels, secrets, search, and raw `api`. Use instead of `gh`.
+- `chrome-devtools-axi` - driving and inspecting Chrome. Use instead of the `mcp__claude-in-chrome__*` tools.
+- `cyber-mux` - pane control over tmux and herdr: `open`, `submit`, `read`, `focus`, `list`. Use for generic pane work; it reports `none` when the session is not inside a multiplexer. For talking to a firstmate agent use `herdr agent` instead, which is agent-status aware where `cyber-mux` is pane-level only.
+- `tasks-axi` - task tracking against the nearest backend. Read freely; never mutate a backend the first mate owns.
+- `quota-axi` - model quota headroom across claude, codex, cursor, copilot, grok, and kimi. Check it before committing to anything long-running.
+- `sqlite-axi` - read-only SQLite: `tables`, `schema`, `sample`, `query`. Use instead of a sqlite client.
+- `lavish-axi` - turn an HTML artifact into a local review surface Abhijith can annotate, with feedback polled back. Use when a visual answer beats prose.
+- `no-mistakes axi` - the agent interface to the push gate. See "Git and shipping".
+
+Load the `axi-tools` skill for the detail and the cautions.
 
 ## Delegation
 
@@ -43,13 +60,26 @@ Abhijith constantly dictates using voice tool handy and there may be dictation m
 - Use parallel subagents only for independent, non-conflicting work, then do one integration and verification pass afterward.
 - Before using dynamic workflows, ultracode, or any feature that immediately spawns a large swarm of subagents, explain the tradeoffs and ask for explicit approval.
 
-## firstmate
+## firstmate is the default for every chat
 
-- firstmate at `~/Projects/firstmate` is the default harness for substantial work: anything multi-step, parallel, or worth running a crew on. Launch it with `cd ~/Projects/firstmate && claude`.
-- Quick questions and single edits stay direct. Do not spin up a crew for a one-line fix.
-- When a task clearly warrants a crew and is being done directly, say so before starting.
+firstmate at `~/Projects/firstmate` is how work gets done by default, not an escalation path for unusually big tasks.
+The standing shape is: Abhijith talks to this session, this session relays to the first mate, and the first mate spawns and supervises the crew that does the work.
+Assume that shape in every chat unless the task falls into the direct-answer list below.
+
+- Load the `firstmate` skill and follow its relay procedure. A SessionStart hook reports whether a first mate is live and on which herdr pane.
+- Answer directly, without relaying, only when the task is a question, a lookup, a single-file or one-line fix, or work already in flight in this session that the crew has no context for. Say in one line that you are handling it here rather than relaying.
+- Talk only to the first mate. Never drive a crewmate pane, and never run `fm-*` scripts from outside firstmate's own session.
 - Its runtime backend is herdr, selected in the gitignored `config/backend`. Not tmux.
 - Inside firstmate, its own AGENTS.md loads on top of this one. These rules stay authoritative: if a firstmate rule contradicts one here, stop and raise it rather than silently picking a side.
+- `gnhf` ("good night, have fun") is the rare alternative: one objective ground out unattended by a single looping agent. It is not the default and is mostly not needed. Use it only when Abhijith asks for it, or when the goal is genuinely one mechanically checkable thing that nobody will be watching. Load the `gnhf` skill before starting a run.
+
+## Git and shipping
+
+- All work is git-based. Changes land as commits on a feature branch, never as an uncommitted working tree handed over as done.
+- `no-mistakes` is the push gate and the only route to a remote. Never run a plain `git push`. Drive it through `no-mistakes axi run` and load the `no-mistakes` skill for the full loop.
+- The gate validates committed history on a non-default branch, so commit the work on a feature branch first, then run it with the task as `--intent`.
+- A repo that is not gated yet needs `no-mistakes init` once. `no-mistakes doctor` diagnoses a broken setup.
+- Crew work ships through firstmate's configured project mode, which is `no-mistakes` by default. Never push on the crew's behalf.
 
 ## System changes (installs, macOS settings, app configs)
 

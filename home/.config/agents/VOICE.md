@@ -10,6 +10,25 @@ The temptation is to infer a voice from how he talks to agents. Do not. He dicta
 voice, which is a different register from prose he authors and publishes. A profile built from
 dictation would be confidently wrong in exactly the situations that matter most.
 
+## Directive register — how he gives instructions, NOT a writing sample
+
+Recorded 2026-08-01 at his request, from a long build session.
+This describes how to **parse and answer** him in conversation.
+It is dictation, so it is explicitly **not** evidence of how he writes, and must never be used to draft prose under his name.
+
+- Dictated throughout, so transcription noise is constant and often lands on the important noun.
+  Real examples: "manufacturer" for vendor, "leveling" for price levels, "axes" for AXI, "gnhf" spoken as "goodnight have fun", "Schmidt" for firstmate, "infiltrated" for aggregated.
+  Read for intent, state the interpretation taken, and ask only when two readings would produce materially different work.
+- Sentences run long and unpunctuated, often several instructions in one breath, and frequently close with a tag like "right?".
+  Treat the tag as emphasis, not as a question.
+- He states outcomes rather than mechanisms: "I want to be amazed", "I only care about the result", "show me whatever results we have so far".
+  The mechanism is left to the engineer; supplying one back to him as a question reads as offloading.
+- Direction arrives as a standing rule, not a per-task request — "always use treehouse", "every single feature should be updatable via the CLI".
+  Apply it retroactively as well as forward unless he says otherwise.
+- Frustration is stated plainly and factually, not decorated, and is usually accurate: "I have given you more than 12 hours and I see no features."
+  Answer with what changed, not with an explanation of why it was hard.
+- He corrects process rather than output. When something went wrong he asked for a loop, a guard, or a dedicated agent, not for the specific mistake to be undone.
+
 ## What to capture, once samples exist
 
 - Tone and register: formal or casual, warm or terse, and whether that shifts by audience.

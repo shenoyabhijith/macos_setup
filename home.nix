@@ -72,4 +72,7 @@ in
   # Skills: detailed guidance loaded on demand, keeping AGENTS.md itself lean.
   home.file.".claude/skills/nix-system".source = link ".claude/skills/nix-system";
   home.file.".claude/skills/research-workflow".source = link ".claude/skills/research-workflow";
+  home.file.".claude/skills/firstmate".source = link ".claude/skills/firstmate";
+  home.file.".claude/skills/gnhf".source = link ".claude/skills/gnhf";
+  home.file.".claude/skills/axi-tools".source = link ".claude/skills/axi-tools";
 }
