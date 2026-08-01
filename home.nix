@@ -6,6 +6,7 @@ let
   # changes are live immediately with no rebuild (and no sudo).
   link = path: config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/${path}";
   axi = pkgs.callPackage ./pkgs/axi-tools.nix { };
+  axiCommunity = pkgs.callPackage ./pkgs/axi-community.nix { };
 in
 
 {
@@ -42,6 +43,8 @@ in
     axi.chrome-devtools-axi                            # bootstrap requires
     axi.tasks-axi
     axi.quota-axi
+    axiCommunity.sqlite-axi                            # read-only sqlite querying (AXI)
+    axiCommunity.cyber-mux                             # drive tmux/herdr panes (AXI)
     mdcat
     zsh-autosuggestions
   ];
