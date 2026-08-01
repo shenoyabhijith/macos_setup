@@ -1,0 +1,51 @@
+{ pkgs, user, ... }: {
+  # Primary User & Platform
+  system.primaryUser = user;
+  nixpkgs.hostPlatform = "aarch64-darwin";
+  nixpkgs.config.allowUnfree = true;
+
+  # Disable nix-darwin management of Nix installer (managed by Determinate Systems)
+  nix.enable = false;
+
+  # Touch ID (and Apple Watch) for sudo, so `darwin-rebuild switch` is a
+  # fingerprint instead of a typed password. Writes /etc/pam.d/sudo_local, the
+  # customization point macOS preserves; editing /etc/pam.d/sudo directly is
+  # undone by OS updates.
+  security.pam.services.sudo_local.touchIdAuth = true;
+
+  # macOS System Defaults
+  system.defaults = {
+    NSGlobalDomain = {
+      AppleInterfaceStyle = "Dark";
+      KeyRepeat = 2;              # fast key repeat
+      InitialKeyRepeat = 15;      # short delay before repeat
+      _HIHideMenuBar = true;      # auto-hide the menu bar
+      AppleShowAllExtensions = true;
+    };
+    dock.autohide = true;
+    finder.AppleShowAllExtensions = true;
+    finder.FXPreferredViewStyle = "Nlsv";  # list view by default
+    finder.CreateDesktop = false;          # clean desktop
+    trackpad.Clicking = true;              # tap to click
+  };
+
+  # Declarative Homebrew Management
+  homebrew = {
+    enable = true;
+    onActivation.cleanup = "uninstall";
+    casks = [
+      "ghostty"
+      "zed"
+      "cursor"
+      "visual-studio-code"
+      "obsidian"
+      "tailscale-app"
+      "loop"
+      "monitorcontrol"
+      "opensuperwhisper"   # whisper dictation; arm64 + macOS >= 14
+      "mouseless"          # keyboard-driven mouse control; macOS >= 12
+    ];
+  };
+
+  system.stateVersion = 4;
+}

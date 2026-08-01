@@ -1,0 +1,93 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# Single-line, git-focused prompt.
+#   left  = where am I      (path, branch-or-worktree, git state)
+#   right = what just happened (exit code, duration)
+format = '$directory${custom.git_ctx}$git_state$git_status$character'
+right_format = '$status$cmd_duration'
+
+add_newline = false
+command_timeout = 1000 # default is 500ms; custom.git_ctx shells out to git
+
+[directory]
+truncation_length = 3
+truncation_symbol = ''
+truncate_to_repo = true
+style = 'bold cyan'
+# Worktree dirs are named <hex-id>-<name>; drop the id so the prompt stays readable.
+# e.g. 288b5136-light-mode-map-fix -> light-mode-map-fix
+substitutions = [{ from = '^[0-9a-f]{8}-', to = '', regex = true }]
+
+# Replaced by custom.git_ctx, which also handles linked worktrees.
+[git_branch]
+disabled = true
+
+# Branch in a normal repo; "⑂ <parent repo>" inside a linked git worktree.
+# Starship has no worktree module, and git_branch.ignore_branches is exact-match
+# only, so this cannot be expressed with the built-in modules.
+[custom.git_ctx]
+description = 'Git branch, or parent repo when inside a linked worktree'
+require_repo = true
+when = true
+shell = ['/bin/sh'] # NOT zsh: starship would source ~/.zshrc on every prompt
+symbol = ''
+style = 'bold purple'
+format = '([$output]($style) )'
+# --path-format=absolute is required: without it --git-dir returns an absolute
+# path while --git-common-dir returns one relative to the cwd, so the two never
+# compare correctly from a subdirectory.
+# One git call, no basename/dirname subprocesses. --abbrev-ref is sticky, so it
+# also governs any later rev-parse args; detached HEAD is detected via br = HEAD.
+command = '''
+git rev-parse --path-format=absolute --git-dir --git-common-dir --abbrev-ref HEAD 2>/dev/null | {
+  read -r gd || exit 0
+  read -r gc || exit 0
+  read -r br || br=''
+  if [ "$gd" != "$gc" ]; then
+    repo=${gc%/*}
+    printf '⑂ %s' "${repo##*/}"
+  elif [ "$br" = HEAD ]; then
+    printf ' %s' "$(git rev-parse --short HEAD 2>/dev/null)"
+  elif [ -n "$br" ]; then
+    printf ' %s' "$br"
+  fi
+}
+'''
+
+[git_status]
+format = '([\[$all_status$ahead_behind\]]($style) )'
+style = 'bold red'
+ahead = '⇡${count}'
+behind = '⇣${count}'
+diverged = '⇕⇡${ahead_count}⇣${behind_count}'
+conflicted = '=${count}'
+modified = '!${count}'
+staged = '+${count}'
+untracked = '?' # no count: repos with unignored deps render '?354', which is pure noise
+deleted = '✘${count}'
+renamed = '»${count}'
+stashed = '\$${count}'
+
+[git_state]
+format = '\([$state( $progress_current/$progress_total)]($style)\) '
+style = 'bold yellow'
+
+# Diff size vs HEAD. Off because it is the slowest git module on large repos;
+# set disabled = false for +124/-31.
+[git_metrics]
+disabled = true
+
+[character]
+success_symbol = '[❯](bold green)'
+error_symbol = '[❯](bold red)'
+vicmd_symbol = '[❮](bold green)'
+
+[status]
+disabled = false # starship disables this module by default
+format = '[✘ $status]($style) '
+style = 'bold red'
+
+[cmd_duration]
+min_time = 2000
+format = '[$duration]($style) '
+style = 'dimmed yellow'

@@ -1,0 +1,57 @@
+# Logs, telemetry, and runtimes
+*.log
+*.sock
+*.sqlite
+*.sqlite3
+*.db
+history
+*.history
+.DS_Store
+
+# Agent credentials & session state
+auth.json
+*.key
+*.pem
+id_rsa*
+id_ed25519*
+known_hosts*
+# Credentials & Secret Tokens
+oauth_creds.json
+google_accounts.json
+antigravity-browser-profile/
+antigravity-cli/
+state.json
+credentials
+credentials.json
+token.json
+.aws/credentials
+
+# Caches & Heavy Binary Runtimes
+cache/
+caches/
+tmp/
+worktrees/
+node_modules/
+
+# Live app state copied in from ~/.config — NOT part of the declarative setup.
+# Several of these carry real credentials (kubeconfig certs, agent OAuth tokens),
+# so they are ignored wholesale rather than file-by-file.
+# Root-anchored: this excludes ~/.dotfiles/agents/ (live agent state, holds real
+# OAuth tokens in claude.json). Unanchored "agents/" would also swallow
+# home/.config/agents/, which is tracked config.
+/agents/
+config/aws/
+config/kube/
+config/docker/
+config/streamlit/
+config/terraform.d/
+config/opencode/
+config/vim/
+ssh/
+projects/
+result
+*.bak
+*.hm-bak
+
+# Contains a homelab service map and internal identifiers; this repo is public.
+zshrc

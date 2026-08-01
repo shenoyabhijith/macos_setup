@@ -1,0 +1,13 @@
+[credential "https://github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[url "https://github.com/"]
+	insteadOf = git@github.com:
+[safe]
+	directory = /Users/abhsheno/.dotfiles
+[user]
+	name = abhijith shenoy hosmer
+	email = 20316494+shenoyabhijith@users.noreply.github.com

@@ -1,0 +1,72 @@
+{ config, pkgs, user, inputs, ... }:
+
+let
+  dotfiles = "${config.home.homeDirectory}/.dotfiles";
+  # Edit-in-place: ~/... points straight at the real file in this repo, so
+  # changes are live immediately with no rebuild (and no sudo).
+  link = path: config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/${path}";
+  axi = pkgs.callPackage ./pkgs/axi-tools.nix { };
+in
+
+{
+  home.username = user;
+  home.homeDirectory = "/Users/${user}";
+  home.stateVersion = "24.05";
+
+  # CLI Tools installed via Nix
+  home.packages = with pkgs; [
+    starship
+    zoxide
+    eza
+    fd
+    ripgrep
+    fzf
+    yazi
+    git
+    gh
+    lazygit
+    neovim
+    jq
+    uv           # the only sanctioned Python installer; pip is blocked by nix-guard
+    pass         # AGENTS.md routes all secrets here; ~/.password-store holds real entries
+    htop
+    mactop
+    ffmpeg
+    yt-dlp
+    p7zip
+    inputs.treehouse.packages.${pkgs.stdenv.hostPlatform.system}.default   # git worktree pool manager
+    (pkgs.callPackage ./pkgs/no-mistakes.nix { })      # git push guard
+    (pkgs.callPackage ./pkgs/gnhf.nix { })             # autonomous agent orchestrator
+    (pkgs.callPackage ./pkgs/lavish-axi.nix { })       # HTML artifact editor (AXI)
+    axi.gh-axi                                         # the four AXI CLIs firstmate's
+    axi.chrome-devtools-axi                            # bootstrap requires
+    axi.tasks-axi
+    axi.quota-axi
+    mdcat
+    zsh-autosuggestions
+  ];
+
+  programs.home-manager.enable = true;
+
+  # App configs (runtime state like logs/sockets/sessions stays outside the repo,
+  # in the plain ~/.config/<app> directory alongside these links)
+  home.file.".config/ghostty/config".source = link ".config/ghostty/config";
+  home.file.".config/herdr/config.toml".source = link ".config/herdr/config.toml";
+
+  # One AGENTS.md is the single source of truth; every tool's expected filename
+  # points at it, so there is only ever one file to maintain.
+  home.file.".claude/CLAUDE.md".source = link "AGENTS.md";
+  home.file.".claude/AGENTS.md".source = link "AGENTS.md";
+  home.file.".codex/AGENTS.md".source = link "AGENTS.md";
+  home.file.".config/opencode/AGENTS.md".source = link "AGENTS.md";
+
+  # Referenced by AGENTS.md, read on demand rather than loaded every session.
+  # Kept under .config/agents rather than $HOME: the home directory root stays
+  # clean, holding only the macOS defaults and dotfiles.
+  home.file.".config/agents/OPINIONS.md".source = link ".config/agents/OPINIONS.md";
+  home.file.".config/agents/VOICE.md".source = link ".config/agents/VOICE.md";
+
+  # Skills: detailed guidance loaded on demand, keeping AGENTS.md itself lean.
+  home.file.".claude/skills/nix-system".source = link ".claude/skills/nix-system";
+  home.file.".claude/skills/research-workflow".source = link ".claude/skills/research-workflow";
+}

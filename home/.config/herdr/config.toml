@@ -1,0 +1,27 @@
+onboarding = false
+
+[theme]
+name = "dracula"
+
+[ui]
+
+show_agent_labels_on_pane_borders = true
+agent_panel_sort = "priority"
+[ui.toast]
+delivery = "system"
+
+[experimental]
+pane_history = false
+
+[keys]
+prefix = "ctrl+b"
+focus_pane_left = "prefix+h"
+focus_pane_down = "prefix+j"
+focus_pane_up = "prefix+k"
+focus_pane_right = "prefix+l"
+split_horizontal = "prefix+double_quote"
+split_vertical = "prefix+percent"
+new_tab = "prefix+c"
+close_tab = "prefix+ampersand"
+workspace_picker = "prefix+w"
+goto = "prefix+g"
