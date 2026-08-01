@@ -62,6 +62,7 @@ in
   home.file.".claude/AGENTS.md".source = link "AGENTS.md";
   home.file.".codex/AGENTS.md".source = link "AGENTS.md";
   home.file.".config/opencode/AGENTS.md".source = link "AGENTS.md";
+  home.file.".gemini/GEMINI.md".source = link "AGENTS.md";
 
   # Referenced by AGENTS.md, read on demand rather than loaded every session.
   # Kept under .config/agents rather than $HOME: the home directory root stays
