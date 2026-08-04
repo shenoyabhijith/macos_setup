@@ -40,6 +40,9 @@
   homebrew = {
     enable = true;
     onActivation.cleanup = "uninstall";
+    brews = [
+      "mole"  # `mo`: Mac cleanup/uninstall/optimize/monitor CLI
+    ];
     casks = [
       "ghostty"
       "zed"
@@ -51,6 +54,10 @@
       "monitorcontrol"
       "opensuperwhisper"   # whisper dictation; arm64 + macOS >= 14
       "mouseless"          # keyboard-driven mouse control; macOS >= 12
+      # raw developer; CLI exposed via ~/.local/bin/darktable-cli shim.
+      # Ad-hoc signed, not Apple-notarized, so Gatekeeper SIGKILLs it under the
+      # default quarantine flag; no_quarantine keeps rebuilds from reimposing it.
+      { name = "darktable"; args = { no_quarantine = true; }; }
     ];
   };
 

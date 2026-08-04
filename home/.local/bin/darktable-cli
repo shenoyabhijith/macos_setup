@@ -1,0 +1,5 @@
+#!/bin/sh
+# darktable ships as a macOS app bundle (Homebrew cask "darktable"), so its CLI
+# is not on PATH. This shim exposes it declaratively instead of the sudo symlink
+# into /opt/homebrew/bin that the photo-grade skill suggests.
+exec /Applications/darktable.app/Contents/MacOS/darktable-cli "$@"
