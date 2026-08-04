@@ -93,6 +93,7 @@ Organize configurations inside `~/.dotfiles`:
 ├── bootstrap.sh         # fresh-machine setup (installs Nix, first switch)
 ├── rebuild.sh           # apply changes after that
 ├── pkgs/                # derivations for tools not in nixpkgs
+│   ├── axi-community.nix
 │   ├── axi-tools.nix
 │   ├── gnhf.nix
 │   ├── lavish-axi.nix
@@ -100,7 +101,7 @@ Organize configurations inside `~/.dotfiles`:
 └── home/                # mirrors your home dir: repo path == path on disk
     ├── AGENTS.md        # single source of truth for all agent harnesses
     ├── .claude/
-    │   ├── hooks/nix-guard.sh
+    │   ├── hooks/       # nix-guard.sh, firstmate-nudge.sh
     │   └── skills/
     └── .config/
         ├── agents/      # OPINIONS.md, VOICE.md
