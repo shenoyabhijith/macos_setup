@@ -9,7 +9,7 @@
 # exits non-zero blocks session initialization.
 set -u
 
-FM_ROOT="${FM_ROOT:-$HOME/Projects/firstmate}"
+FM_ROOT="${FM_ROOT:-$HOME/Desktop/Projects/firstmate}"
 
 # Where this session actually is. CLAUDE_PROJECT_DIR is the project root when
 # Claude Code sets it; PWD is the fallback.

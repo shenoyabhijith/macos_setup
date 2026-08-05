@@ -1,6 +1,6 @@
 ---
 name: firstmate
-description: Route work to the live firstmate crew instead of doing it solo in this session. Use whenever a task outside ~/Projects/firstmate is multi-step, parallel, spans repos, or is worth a crew; when Abhijith mentions firstmate, the crew, a crewmate, spawning, dispatching, the fleet, or a secondmate; when he asks what the crew is working on; and whenever a session-start nudge reports that a first mate is live. Covers detecting the live first mate over herdr, relaying a request into it, reading its answer back, and starting one when none is running.
+description: Route work to the live firstmate crew instead of doing it solo in this session. Use whenever a task outside ~/Desktop/Projects/firstmate is multi-step, parallel, spans repos, or is worth a crew; when Abhijith mentions firstmate, the crew, a crewmate, spawning, dispatching, the fleet, or a secondmate; when he asks what the crew is working on; and whenever a session-start nudge reports that a first mate is live. Covers detecting the live first mate over herdr, relaying a request into it, reading its answer back, and starting one when none is running.
 ---
 
 # Talking to firstmate from any session
@@ -9,13 +9,13 @@ firstmate is the default harness for substantial work.
 The captain talks to exactly one agent - the first mate - and it runs the crew.
 This skill is how a session that is *not* the first mate hands work over to it instead of quietly doing crew-shaped work alone.
 
-The first mate lives at `~/Projects/firstmate`, runs under the herdr backend (`config/backend`), and is reachable from any session through `herdr agent`.
+The first mate lives at `~/Desktop/Projects/firstmate`, runs under the herdr backend (`config/backend`), and is reachable from any session through `herdr agent`.
 
 ## When this skill does not apply
 
 Skip it entirely, without a word, when any of these is true:
 
-- The working directory is inside `~/Projects/firstmate`.
+- The working directory is inside `~/Desktop/Projects/firstmate`.
   The distro's own `AGENTS.md` governs that session and this skill would contradict it.
 - The working directory is inside `~/.treehouse/`.
   That is a crewmate worktree; a crewmate reports to the first mate, it does not relay to it.
@@ -28,7 +28,7 @@ Skip it entirely, without a word, when any of these is true:
 
 ```sh
 herdr agent list | jq -r '.result.agents[]?
-  | select(.cwd == "/Users/abhsheno/Projects/firstmate")
+  | select(.cwd == "/Users/abhsheno/Desktop/Projects/firstmate")
   | "\(.pane_id)\t\(.agent_status)\t\(.name // "firstmate")"'
 ```
 
@@ -85,8 +85,8 @@ Do not retry blind - a request that landed twice spawns the work twice.
 Confirm the lock is genuinely stale before doing anything:
 
 ```sh
-cat ~/Projects/firstmate/state/.lock     # a pid, or absent
-ps -p "$(cat ~/Projects/firstmate/state/.lock)" -o pid,command
+cat ~/Desktop/Projects/firstmate/state/.lock     # a pid, or absent
+ps -p "$(cat ~/Desktop/Projects/firstmate/state/.lock)" -o pid,command
 ```
 
 A live pid means a primary session exists somewhere herdr cannot see it.
@@ -97,7 +97,7 @@ Starting a primary acquires the session lock, runs bootstrap, and arms supervisi
 With approval:
 
 ```sh
-herdr tab create --cwd ~/Projects/firstmate --label firstmate --focus   # note pane_id in the JSON
+herdr tab create --cwd ~/Desktop/Projects/firstmate --label firstmate --focus   # note pane_id in the JSON
 herdr agent start firstmate --kind claude --pane <pane_id>
 ```
 
@@ -106,7 +106,7 @@ Give it a moment to run its own session start, then relay per step 3.
 ## Hard rules
 
 - **Only the first mate.** Never `herdr agent prompt` a crewmate pane, and never run `bin/fm-send.sh`, `bin/fm-spawn.sh`, or any other `fm-*` script from outside the firstmate session. One liaison is the whole design; going around it corrupts the fleet's picture of its own work.
-- **Read-only over firstmate's home.** Never write to `~/Projects/firstmate/state/`, `data/`, or `config/` from another session.
+- **Read-only over firstmate's home.** Never write to `~/Desktop/Projects/firstmate/state/`, `data/`, or `config/` from another session.
 - **Never start a second primary** while `state/.lock` names a live pid.
 - **No secrets in a relay.** Reference `pass show <name>` instead of pasting the value.
 - **Report what happened, not what should have happened.** A queued relay is queued, not delivered; a stalled one is stalled.
