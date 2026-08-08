@@ -83,4 +83,5 @@ in
   home.file.".claude/skills/firstmate".source = link ".claude/skills/firstmate";
   home.file.".claude/skills/gnhf".source = link ".claude/skills/gnhf";
   home.file.".claude/skills/axi-tools".source = link ".claude/skills/axi-tools";
+  home.file.".claude/skills/feedback-loop".source = link ".claude/skills/feedback-loop";
 }
