@@ -58,6 +58,7 @@ in
   # in the plain ~/.config/<app> directory alongside these links)
   home.file.".config/ghostty/config".source = link ".config/ghostty/config";
   home.file.".config/herdr/config.toml".source = link ".config/herdr/config.toml";
+  home.file.".config/karabiner/karabiner.json".source = link ".config/karabiner/karabiner.json";
 
   # darktable is a cask, so its CLI lives inside the app bundle rather than on
   # PATH; ~/.local/bin is already on PATH, so this shim makes it reachable.

@@ -54,6 +54,7 @@
       "monitorcontrol"
       "opensuperwhisper"   # whisper dictation; arm64 + macOS >= 14
       "mouseless"          # keyboard-driven mouse control; macOS >= 12
+      "karabiner-elements" # HID-level key remapping for the Aula F75 keyboard
       # raw developer; CLI exposed via ~/.local/bin/darktable-cli shim.
       # Ad-hoc signed, not Apple-notarized, so Gatekeeper SIGKILLs it under the
       # default quarantine flag; no_quarantine keeps rebuilds from reimposing it.
