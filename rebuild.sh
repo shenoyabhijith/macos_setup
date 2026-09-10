@@ -1,26 +1,46 @@
 #!/usr/bin/env zsh
-# Rebuild and activate the nix-darwin + home-manager config in this repo.
-#
-# You only need this when changing a package list, a macOS default, or the nix
-# files themselves. Files under home/ are live symlinks (mkOutOfStoreSymlink) —
-# editing those takes effect immediately, no rebuild required.
+# User packages by default; macOS settings and Homebrew require explicit system mode.
 set -euo pipefail
 
 DOTFILES="$HOME/.dotfiles"
-DARWIN_REBUILD="/run/current-system/sw/bin/darwin-rebuild"
-[ -x "$DARWIN_REBUILD" ] || DARWIN_REBUILD="darwin-rebuild"
+mode="${1:-home}"
+if (( $# > 1 )); then
+  print -u2 'Usage: rebuild.sh [home|system|all]'
+  exit 2
+fi
+case "$mode" in
+  home|system|all) ;;
+  -h|--help)
+    print 'Usage: rebuild.sh [home|system|all]'
+    print '  home (default): user packages and dotfiles, no sudo'
+    print '  system: macOS settings and Homebrew, requires sudo'
+    print '  all: build both, then activate system and home'
+    exit 0 ;;
+  *) print -u2 "Unknown rebuild mode: $mode"; exit 2 ;;
+esac
+if (( EUID == 0 )); then
+  print -u2 'Run rebuild.sh as your normal user; system mode requests sudo itself.'
+  exit 1
+fi
 
-echo "==> Building (no sudo — catches errors before touching the system)..."
-# This build is only a pre-flight check and the result is never read (the switch
-# below activates from the flake). darwin-rebuild has no --no-link, and it drops a
-# ./result symlink in whatever directory you happened to run this from — each one a
-# GC root pinning a whole system closure. So build in a scratch dir we then delete,
-# which leaves the auto GC root dangling for the next nix gc to reap.
 BUILD_DIR="$(mktemp -d)"
 trap 'rm -rf "$BUILD_DIR"' EXIT
-(cd "$BUILD_DIR" && "$DARWIN_REBUILD" build --flake "$DOTFILES")
 
-echo "==> Build OK. Activating (needs sudo)..."
-sudo "$DARWIN_REBUILD" switch --flake "$DOTFILES"
-
-echo "==> Done. Open a new terminal to pick up any new binaries."
+if [[ "$mode" != system ]]; then
+  print '==> Building user packages and dotfiles (no sudo)...'
+  nix build "$DOTFILES#homeConfigurations.$(id -un).activationPackage" \
+    --out-link "$BUILD_DIR/home"
+fi
+if [[ "$mode" != home ]]; then
+  print '==> Building macOS configuration (no sudo)...'
+  DARWIN_REBUILD=/run/current-system/sw/bin/darwin-rebuild
+  [[ -x "$DARWIN_REBUILD" ]] || DARWIN_REBUILD=darwin-rebuild
+  (cd "$BUILD_DIR" && "$DARWIN_REBUILD" build --flake "$DOTFILES")
+  print '==> Activating macOS configuration (requires sudo)...'
+  sudo "$DARWIN_REBUILD" switch --flake "$DOTFILES"
+fi
+if [[ "$mode" != system ]]; then
+  print '==> Activating user packages and dotfiles (no sudo)...'
+  HOME_MANAGER_BACKUP_EXT=hm-bak "$BUILD_DIR/home/activate"
+fi
+print '==> Done.'

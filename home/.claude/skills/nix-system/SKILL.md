@@ -35,10 +35,14 @@ Some apps still need a restart to reread their config, but nothing needs a Nix r
 
 ## Applying and validating
 
-- Run `~/.dotfiles/rebuild.sh`. It builds first without sudo, then activates with sudo.
-- `darwin-rebuild build --flake ~/.dotfiles` alone catches a bad package name or config error without touching the live system.
-  Always do this before asking the user to run the sudo step.
-- The sudo activation step needs an interactive password, so the user runs it themselves. You cannot.
+- Run `~/.dotfiles/rebuild.sh` for `home.nix`, CLI packages, and new managed dotfiles.
+  It builds and activates standalone Home Manager as the normal user, without sudo.
+- Run `~/.dotfiles/rebuild.sh system` for `configuration.nix`, macOS defaults, or Homebrew declarations.
+  It builds without sudo, then requests sudo for system activation.
+- Run `~/.dotfiles/rebuild.sh all` to build both configurations before activating either.
+- Do not run the whole script with sudo or add passwordless sudo rules for package installation.
+- The system activation step needs interactive authentication, so the user runs that step themselves.
+  Build the system configuration first before asking them to activate it.
 
 ## Traps that have already bitten
 

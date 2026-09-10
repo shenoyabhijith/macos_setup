@@ -39,4 +39,7 @@ git config --global --get-all safe.directory 2>/dev/null | grep -qx "$HOME/.dotf
 echo "==> First activation (needs sudo)..."
 sudo nix run nix-darwin -- switch --flake "$HOME/.dotfiles#$HOSTNAME_LABEL"
 
+# 6. Personal packages and dotfiles use a separate, unprivileged profile.
+"$HOME/.dotfiles/rebuild.sh" home
+
 echo "==> Done. Use ./rebuild.sh from now on."

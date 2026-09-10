@@ -19,23 +19,25 @@
     user = "abhsheno";
     hostname = "Abhijiths-MacBook-Pro";
   in {
+    # Personal packages and dotfiles activate as the user, independently of macOS.
+    homeConfigurations.${user} = home-manager.lib.homeManagerConfiguration {
+      pkgs = import nixpkgs {
+        system = "aarch64-darwin";
+        config.allowUnfree = true;
+      };
+      extraSpecialArgs = { inherit user inputs; };
+      modules = [ ./home.nix ];
+    };
+
     darwinConfigurations.${hostname} = nix-darwin.lib.darwinSystem {
       specialArgs = { inherit user; };
       modules = [
         ./configuration.nix
-        home-manager.darwinModules.home-manager
         {
           users.users.${user} = {
             name = user;
             home = "/Users/${user}";
           };
-          home-manager.useGlobalPkgs = true;
-          home-manager.useUserPackages = true;
-          home-manager.extraSpecialArgs = { inherit user inputs; };
-          # Move a pre-existing plain file aside instead of silently skipping it,
-          # so newly-managed configs actually become symlinks on first switch.
-          home-manager.backupFileExtension = "hm-bak";
-          home-manager.users.${user} = import ./home.nix;
         }
       ];
     };

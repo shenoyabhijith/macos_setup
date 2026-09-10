@@ -91,7 +91,7 @@ Organize configurations inside `~/.dotfiles`:
 ├── configuration.nix    # system level: macOS defaults, Homebrew casks
 ├── home.nix             # user level: packages and symlinks
 ├── bootstrap.sh         # fresh-machine setup (installs Nix, first switch)
-├── rebuild.sh           # apply changes after that
+├── rebuild.sh           # user packages by default; system/all modes for macOS
 ├── pkgs/                # derivations for tools not in nixpkgs
 │   ├── axi-community.nix
 │   ├── axi-tools.nix
@@ -137,55 +137,40 @@ curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix 
 ```
 
 ### 2. Flake Entry Point (`flake.nix`):
-```nix
-{
-  description = "Abhijith's Declarative macOS System & Home-Manager Dotfiles";
 
-  inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-    nix-darwin.url = "github:LnL7/nix-darwin";
-    nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
-    home-manager.url = "github:nix-community/home-manager";
-    home-manager.inputs.nixpkgs.follows = "nixpkgs";
-  };
+[flake.nix](flake.nix) exposes two independent configurations using the same pinned inputs:
 
-  outputs = inputs@{ self, nix-darwin, nixpkgs, home-manager }:
-  let
-    username = "abhsheno";
-    hostname = "Abhijiths-MacBook-Pro";
-  in {
-    darwinConfigurations.${hostname} = nix-darwin.lib.darwinSystem {
-      modules = [
-        ./configuration.nix
-        home-manager.darwinModules.home-manager
-        {
-          users.users.${username} = {
-            name = username;
-            home = "/Users/${username}";
-          };
-          home-manager.useGlobalPkgs = true;
-          home-manager.useUserPackages = true;
-          home-manager.users.${username} = import ./home.nix;
-        }
-      ];
-    };
-  };
-}
-```
+- `homeConfigurations.abhsheno` manages personal CLI packages and dotfiles through standalone Home Manager.
+- `darwinConfigurations.Abhijiths-MacBook-Pro` manages macOS settings and Homebrew through nix-darwin.
+
+Home Manager is not embedded in nix-darwin, so a system switch does not reactivate an older user package set.
 
 ---
 
 ## Step 5: Daily Usage & Rebuilding
 
-Whenever you update package declarations or dotfile configurations inside `~/.dotfiles`:
+For CLI packages in `home.nix` or newly declared dotfiles:
 
 ```bash
-# Build first (no sudo, catches errors), then activate
+# Build and activate the user profile, without sudo
 ~/.dotfiles/rebuild.sh
 ```
 
-Only package lists, macOS defaults, and newly declared files need this. Anything
-under `home/` is already live.
+For macOS settings or Homebrew declarations in `configuration.nix`:
+
+```bash
+# Build without sudo, then authenticate for system activation
+~/.dotfiles/rebuild.sh system
+```
+
+Use `~/.dotfiles/rebuild.sh all` when changing both configurations.
+It builds both before activating either.
+Run the script as your normal user; system activation requests sudo itself.
+Existing files under `home/` are linked live and do not need a rebuild.
+
+The first default rebuild migrates personal packages into `~/.nix-profile`.
+That directory is already on this workstation's shell PATH.
+The next system rebuild retires the old system-managed user package profile; it does not require migration to happen before user package installs work.
 
 ---
 *Created automatically by Antigravity AI assistant.*
