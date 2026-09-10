@@ -17,6 +17,7 @@ in
   # CLI Tools installed via Nix
   home.packages = with pkgs; [
     starship
+    (pkgs.callPackage ./pkgs/grok-build.nix { }) # official Grok Build CLI
     zoxide
     eza
     fd
