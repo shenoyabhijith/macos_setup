@@ -39,6 +39,8 @@ in
     imagemagick  # photo grading pipeline; darktable itself is a cask (no darwin build in nixpkgs)
     gmic
     exiftool
+    jdk17        # android-reverse-engineering (cctv APK decompile)
+    jadx         # android-reverse-engineering (APK → Java)
     inputs.treehouse.packages.${pkgs.stdenv.hostPlatform.system}.default   # git worktree pool manager
     (pkgs.callPackage ./pkgs/no-mistakes.nix { })      # git push guard
     (pkgs.callPackage ./pkgs/gnhf.nix { })             # autonomous agent orchestrator
@@ -72,6 +74,8 @@ in
   home.file.".codex/AGENTS.md".source = link "AGENTS.md";
   home.file.".config/opencode/AGENTS.md".source = link "AGENTS.md";
   home.file.".gemini/GEMINI.md".source = link "AGENTS.md";
+  home.file.".pi/AGENTS.md".source = link "AGENTS.md";
+  home.file.".grok/AGENTS.md".source = link "AGENTS.md";
 
   # Referenced by AGENTS.md, read on demand rather than loaded every session.
   # Kept under .config/agents rather than $HOME: the home directory root stays
