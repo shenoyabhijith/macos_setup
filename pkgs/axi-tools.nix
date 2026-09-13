@@ -78,9 +78,9 @@ in
 
   quota-axi = mkAxiTool {
     pname = "quota-axi";
-    version = "0.1.17";
-    srcHash = "sha256-uZX6l+90UehBHmp/p22DkNvgIc2nx9HnKeP8sK7e0jM=";
-    depsHash = "sha256-aLdrQE+ADG7lFVPFyvHZPiOcNGq7RH0HzTbZz6D78+I=";
+    version = "0.1.29";
+    srcHash = "sha256-yMEFBLD5/ZwbU59lZ0ZBWx26pYGJSck+PD7uashFRLI=";
+    depsHash = "sha256-O53HEnorhv1aJqxpFTNuF0gltEG6lrYO6n+mwdzeF70=";
     description = "Token-efficient quota reporting for agents (AXI)";
   };
 }

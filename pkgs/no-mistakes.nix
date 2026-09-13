@@ -2,13 +2,13 @@
 
 buildGoModule rec {
   pname = "no-mistakes";
-  version = "1.41.2";
+  version = "1.46.0";
 
   src = fetchFromGitHub {
     owner = "kunchenguid";
     repo = "no-mistakes";
     rev = "v${version}";
-    hash = "sha256-taoeI58AZ8mlAYhxlvD+fxU6ZX/WBdM9ghplnkjXZqU=";
+    hash = "sha256-07X27qOCdEyjtA42aOmYet9Rynvymy3YIWbMgMEkdRo=";
   };
 
   vendorHash = "sha256-NZOYxNYvt4192uqKBdKRxdgrKFvWx3585psdCnRdPSM=";

@@ -2,13 +2,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "lavish-axi";
-  version = "0.1.45";
+  version = "0.1.46";
 
   src = fetchFromGitHub {
     owner = "kunchenguid";
     repo = "lavish-axi";
     rev = "lavish-axi-v${finalAttrs.version}";
-    hash = "sha256-XJQHsmmSFajQGQopirzOQdR0ztN36ZcC7te2+IjrlFM=";
+    hash = "sha256-TqZUe+55a02+ov08X9ZEoFIIzhSfBaNM/SmJVsS7ydk=";
   };
 
   nativeBuildInputs = [ nodejs pnpm pnpmConfigHook makeWrapper ];
