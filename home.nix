@@ -10,6 +10,8 @@ let
 in
 
 {
+  imports = [ ./home/codex-runtime.nix ];
+
   home.username = user;
   home.homeDirectory = "/Users/${user}";
   home.stateVersion = "24.05";
