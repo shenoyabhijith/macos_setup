@@ -70,9 +70,9 @@ in
 
   tasks-axi = mkAxiTool {
     pname = "tasks-axi";
-    version = "0.2.4";
-    srcHash = "sha256-GuD6gjE09IObnZr6kKWvbx56WOBRvbtuXOXRrKb2BUo=";
-    depsHash = "sha256-wxguqzq/KuXekU2KlGJUU9IPJMgUjLZyuscNtZysXfo=";
+    version = "0.2.6";
+    srcHash = "sha256-nf6KkZEoJ+BD7PeGat/GVk8FQbuAJ0AHR5XuX+bwlZo=";
+    depsHash = "sha256-eAubA7AAm25Tet0V1bi5dp1MRPniIW6AsQ463/lJEyc=";
     description = "Token-efficient task tracking for agents (AXI)";
   };
 
