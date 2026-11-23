@@ -1,0 +1,15 @@
+[Unit]
+Description=Personal Rex server for the existing root SSH account
+After=network.target
+
+[Service]
+Type=simple
+User=root
+Environment=HOME=/root
+UMask=0077
+ExecStart=/usr/bin/rex server run --listen /root/.local/state/rex/run/server.sock --state-dir /root/.local/state/rex --socket-mode 0600
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

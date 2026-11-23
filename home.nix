@@ -18,6 +18,7 @@ in
 
   # CLI Tools installed via Nix
   home.packages = with pkgs; [
+    (import ./home/rex-remote/package.nix { inherit pkgs; })
     starship
     (pkgs.callPackage ./pkgs/grok-build.nix { }) # official Grok Build CLI
     zoxide
