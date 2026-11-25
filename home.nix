@@ -69,6 +69,8 @@ in
   # darktable is a cask, so its CLI lives inside the app bundle rather than on
   # PATH; ~/.local/bin is already on PATH, so this shim makes it reachable.
   home.file.".local/bin/darktable-cli".source = link ".local/bin/darktable-cli";
+  home.file.".local/bin/docparse".source = link ".local/bin/docparse";
+  home.file.".local/bin/docparse".force = true;
 
   # One AGENTS.md is the single source of truth; every tool's expected filename
   # points at it, so there is only ever one file to maintain.

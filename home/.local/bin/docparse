@@ -1,0 +1,11 @@
+#!/bin/sh
+# GUI and CLI always load the same installed release, never a worktree.
+set -eu
+release="$HOME/Applications/Docparse.app/Contents/Resources/docparse"
+if [ ! -f "$release/pyproject.toml" ]; then
+  printf '%s\n' 'Docparse.app is missing from ~/Applications. Reinstall the current release.' >&2
+  exit 1
+fi
+export UV_PROJECT_ENVIRONMENT="$HOME/Library/Application Support/com.docparse.desktop/python-env"
+export UV_PYTHON_DOWNLOADS=never
+exec uv run --offline --locked --project "$release" python -c 'from docparse.cli import main; main()' "$@"
