@@ -8,4 +8,4 @@ if [ ! -f "$release/pyproject.toml" ]; then
 fi
 export UV_PROJECT_ENVIRONMENT="$HOME/Library/Application Support/com.docparse.desktop/python-env"
 export UV_PYTHON_DOWNLOADS=never
-exec uv run --offline --locked --project "$release" python -c 'from docparse.cli import main; main()' "$@"
+exec uv run --offline --locked --project "$release" python -c 'import sys; sys.argv[0] = "docparse"; from docparse.cli import main; main()' "$@"
