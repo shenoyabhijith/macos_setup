@@ -43,12 +43,11 @@ in
     gmic
     exiftool
     jdk17        # android-reverse-engineering (cctv APK decompile)
-    jadx         # android-reverse-engineering (APK → Java)
     inputs.treehouse.packages.${pkgs.stdenv.hostPlatform.system}.default   # git worktree pool manager
     (pkgs.callPackage ./pkgs/no-mistakes.nix { })      # git push guard
     (pkgs.callPackage ./pkgs/gnhf.nix { })             # autonomous agent orchestrator
     (pkgs.callPackage ./pkgs/lavish-axi.nix { })       # HTML artifact editor (AXI)
-    axi.gh-axi                                         # the four AXI CLIs firstmate's
+    axi.gh-axi                                         # the gh-axi CLI
     axi.chrome-devtools-axi                            # bootstrap requires
     axi.tasks-axi
     axi.quota-axi
@@ -91,7 +90,6 @@ in
   # Skills: detailed guidance loaded on demand, keeping AGENTS.md itself lean.
   home.file.".claude/skills/nix-system".source = link ".claude/skills/nix-system";
   home.file.".claude/skills/research-workflow".source = link ".claude/skills/research-workflow";
-  home.file.".claude/skills/firstmate".source = link ".claude/skills/firstmate";
   home.file.".claude/skills/gnhf".source = link ".claude/skills/gnhf";
   home.file.".claude/skills/axi-tools".source = link ".claude/skills/axi-tools";
   home.file.".claude/skills/feedback-loop".source = link ".claude/skills/feedback-loop";

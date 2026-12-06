@@ -13,10 +13,9 @@ See "Maintaining this file" at the bottom before adding anything.
 - Python: `uv` only, never `pip`, always a project-local `.venv`.
 - Removes tools decisively once they stop earning their place. He dropped CodeGraph, agtx, oMLX, and rtk without hesitation, each within minutes of deciding.
 - Prefers purpose-built tools over generic wrappers. He replaced rtk (a universal output filter) with AXI tools built for specific domains, accepting narrower coverage for a better fit.
-- Runs agents as a crew, not solo, for substantial work. firstmate is the default harness for anything multi-step or parallel; quick edits stay direct.
-- Prefers herdr over tmux as the terminal multiplexer, and chose it for firstmate's backend despite firstmate marking herdr experimental and tmux the hard default.
-- When driving another agent through herdr, observe by reading its pane, and only send a prompt when it is idle. He corrected a session that kept prompting a working first mate: "he's working so you can look at the herdr session instead of pinging him, only if he's free you should ping him." Reading a pane is also better intel than asking.
-- Wants his workflow invariants applied without being re-asked: always a treehouse worktree per crewmate, always the no-mistakes pipeline. He states these as standing rules, not per-task choices.
+- Runs substantial work with parallel agents; quick edits stay direct.
+- Prefers herdr over tmux as the terminal multiplexer. When driving an agent through herdr, read its pane first and only send a prompt when it is idle.
+- Wants workflow invariants applied without being re-asked: always a treehouse worktree for parallel agents and the no-mistakes pipeline for shipping. He states these as standing rules, not per-task choices.
 
 ## Working style
 

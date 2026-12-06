@@ -10,8 +10,8 @@ change with a one-line receipt. He judges by what he can see and touch, not by a
 
 ## Contract first
 
-- One dated design contract per project, captain-approved, committed as `DESIGN.md` (with a private
-  working copy in the fleet home when firstmate runs the work). Every UI worker builds against it.
+- One dated design contract per project, captain-approved, committed as `DESIGN.md`.
+  Every UI worker builds against it.
 - Amendments are dated and appended; the latest captain word wins over any earlier spec.
 - A conflict between instructions and the contract STOPS work with one question. Never improvise UI
   he did not approve; never build a screen the contract says does not exist.
@@ -65,7 +65,7 @@ change with a one-line receipt. He judges by what he can see and touch, not by a
 - Every note becomes a task, then a PR, then a one-line receipt back to him naming his note and
   what changed. A note without a receipt is a dropped ball he should call out.
 
-## Ops guards (fleet-side)
+## Operational guardrails
 
 - When answering a multi-finding validation gate, list EVERY finding id in one response - findings
   left unselected are silently declined, not left pending.

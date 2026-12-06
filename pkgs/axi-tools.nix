@@ -1,4 +1,4 @@
-# The AXI reference CLIs that firstmate's bootstrap requires.
+# Shared AXI CLIs installed from upstream Nix packages.
 # All four share one shape: kunchenguid repo, pnpm workspace, tag <name>-v<version>,
 # and a prebuilt dist/bin/<name>.js entrypoint. Hence one builder rather than
 # four near-identical files.

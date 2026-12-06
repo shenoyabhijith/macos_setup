@@ -1,6 +1,6 @@
 ---
 name: gnhf
-description: Run gnhf, the autonomous orchestrator that keeps a single coding agent looping on one objective until a stop condition, max iterations, or a token cap. Use when Abhijith wants a long unattended grind on one goal - overnight or while away - rather than a supervised crew, or when he says gnhf, "let it run", "keep going until", or asks about an in-flight gnhf run. Covers choosing gnhf over firstmate, the required bounds on every run, worktree and branch flags, and running it in its own visible herdr tab.
+description: Run gnhf, the autonomous orchestrator that keeps a single coding agent looping on one objective until a stop condition, max iterations, or a token cap. Use when Abhijith wants a long unattended grind on one goal - overnight or while away - or says gnhf, "let it run", "keep going until", or asks about an in-flight gnhf run. Covers required bounds, worktree and branch flags, and running it in a visible herdr tab.
 ---
 
 # gnhf
@@ -9,19 +9,8 @@ description: Run gnhf, the autonomous orchestrator that keeps a single coding ag
 Its own tagline: "Before I go to bed, I tell my agents: good night, have fun."
 Installed declaratively from `~/.dotfiles/pkgs/gnhf.nix`.
 
-## gnhf or firstmate
-
-They solve different problems, and picking wrong wastes hours.
-
-| | firstmate | gnhf |
-| --- | --- | --- |
-| Shape | many tasks, one liaison, a supervised crew | one objective, one agent, a loop |
-| Ends when | the first mate reports outcomes to the captain | `--stop-when` is met, or a bound trips |
-| Delivers | PRs, approved merges, investigation reports | commits on a branch |
-| Best for | parallel project work you want to steer | a single grind nobody needs to watch |
-
-Default to firstmate.
-Reach for gnhf when the objective is genuinely one thing, the finish line is mechanically checkable, and nobody will be at the keyboard.
+Use `gnhf` only for one objective that can be pursued unattended with a mechanically checkable finish line.
+For ordinary interactive or multi-step work, use the current agent workflow and supervise it directly.
 
 ## Always confirm before starting a run
 
@@ -43,7 +32,7 @@ Conventions to hold to:
 
 - **Always bound it.** `--max-iterations` or `--max-tokens`, or both. An unbounded loop on a bad objective burns a quota window.
 - **Always `--stop-when`.** Write a condition the agent can actually check, not a mood. "tests pass and lint is clean" is checkable; "the code is good" is not. Resumes reuse the stored condition; pass a new value to overwrite it, or `""` to clear.
-- **`--worktree` unless there is a reason not to.** It isolates the run so parallel work on the same repo does not collide, which matters because firstmate crewmates may be in that repo too.
+- **`--worktree` unless there is a reason not to.** It isolates the run so parallel work on the same repo does not collide.
 - **`--current-branch` only when asked.** By default gnhf creates its own `gnhf` branch, which is the safer default.
 - **`--push` only with explicit approval**, and never onto a shared branch.
 - **`--prevent-sleep on` for anything meant to survive a closed lid.**
@@ -69,4 +58,4 @@ Check on it later with `herdr agent read <pane_id> --lines 60 --format text`.
 
 ## Related
 
-- `firstmate` skill - the supervised-crew path, and the default for substantial work.
+Use the standard `nix-system` and `axi-tools` skills for system changes and tool selection.

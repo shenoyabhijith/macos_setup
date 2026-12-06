@@ -17,7 +17,7 @@ This describes how to **parse and answer** him in conversation.
 It is dictation, so it is explicitly **not** evidence of how he writes, and must never be used to draft prose under his name.
 
 - Dictated throughout, so transcription noise is constant and often lands on the important noun.
-  Real examples: "manufacturer" for vendor, "leveling" for price levels, "axes" for AXI, "gnhf" spoken as "goodnight have fun", "Schmidt" for firstmate, "infiltrated" for aggregated.
+  Real examples: "manufacturer" for vendor, "leveling" for price levels, "axes" for AXI, "gnhf" spoken as "goodnight have fun", "infiltrated" for aggregated.
   Read for intent, state the interpretation taken, and ask only when two readings would produce materially different work.
 - Sentences run long and unpunctuated, often several instructions in one breath, and frequently close with a tag like "right?".
   Treat the tag as emphasis, not as a question.

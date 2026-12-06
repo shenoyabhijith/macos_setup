@@ -101,7 +101,7 @@ Organize configurations inside `~/.dotfiles`:
 └── home/                # mirrors your home dir: repo path == path on disk
     ├── AGENTS.md        # single source of truth for all agent harnesses
     ├── .claude/
-    │   ├── hooks/       # nix-guard.sh, firstmate-nudge.sh
+    │   ├── hooks/       # nix-guard.sh
     │   └── skills/
     └── .config/
         ├── agents/      # OPINIONS.md, VOICE.md
