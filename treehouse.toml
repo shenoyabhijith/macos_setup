@@ -1,0 +1,4 @@
+max_trees = 16
+root = "${HOME}/.treehouse"
+
+# Worktree root directory (relative to repo root or absolute path).

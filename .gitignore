@@ -27,6 +27,7 @@ token.json
 .aws/credentials
 
 # Caches & Heavy Binary Runtimes
+.treehouse/
 cache/
 caches/
 tmp/
