@@ -1,0 +1,2 @@
+# The mini has its own lock so rebuilding it never updates the Mac Pro's inputs.
+flake.lock

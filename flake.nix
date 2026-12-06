@@ -41,5 +41,10 @@
         }
       ];
     };
+
+    # The mini has its own isolated host flake and can clone this repository
+    # without affecting the Mac Pro's root configuration.
+    darwinConfigurations.mac-mini =
+      (import ./machines/mac-mini/flake.nix inputs);
   };
 }
